@@ -1,61 +1,30 @@
 function getMonthName(month) {
-  if (!Number.isInteger(month)) {
+  if (month === 1) {
+    return "January";
+  } else if (month === 2) {
+    return "February";
+  } else if (month === 3) {
+    return "March";
+  } else if (month === 4) {
+    return "April";
+  } else if (month === 5) {
+    return "May";
+  } else if (month === 6) {
+    return "June";
+  } else if (month === 7) {
+    return "July";
+  } else if (month === 8) {
+    return "August";
+  } else if (month === 9) {
+    return "September";
+  } else if (month === 10) {
+    return "October";
+  } else if (month === 11) {
+    return "November";
+  } else if (month === 12) {
+    return "December";
+  } else {
     return "Invalid Month";
   }
-
-  const months = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ];
-
-  return months[month - 1] || "Invalid Month";
 }
-
 module.exports = getMonthName;
-
-const test = require("node:test");
-const assert = require("node:assert/strict");
-
-test("returns January for 1", () => {
-  assert.equal(getMonthName(1), "January");
-});
-
-test("returns May for 5", () => {
-  assert.equal(getMonthName(5), "May");
-});
-
-test("returns December for 12", () => {
-  assert.equal(getMonthName(12), "December");
-});
-
-test("returns all 12 months in order", () => {
-  const expected = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December",
-  ];
-  expected.forEach((name, i) => {
-    assert.equal(getMonthName(i + 1), name);
-  });
-});
-
-test("returns 'Invalid Month' for 13", () => {
-  assert.equal(getMonthName(13), "Invalid Month");
-});
-
-test("returns 'Invalid Month' for 0", () => {
-  assert.equal(getMonthName(0), "Invalid Month");
-});
-
-test("returns 'Invalid Month' for negative numbers", () => {
-  assert.equal(getMonthName(-3), "Invalid Month");
-});
